@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI Pro | Premium AI Resume Editor & ATS Analyzer</title>
+    <meta name="description" content="Optimize your resume for applicant tracking systems, edit using AI, compare vs job descriptions, generate cover letters, and prepare for interviews.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <!-- App Container -->
+    <div class="app-layout">
+        
+        <!-- Navigation Header -->
+        <header class="main-header glass-effect">
+            <div class="header-container">
+                <a href="#" class="logo" id="logo-btn">
+                    <span class="logo-icon"><i data-lucide="sparkles"></i></span>
+                    <span class="logo-text">ResumeAI <span class="logo-highlight">Pro</span></span>
+                </a>
+                
+                <nav class="main-nav">
+                    <a href="#features" class="nav-link">Features</a>
+                    <a href="#how-it-works" class="nav-link">How It Works</a>
+                    <a href="#testimonials" class="nav-link">Testimonials</a>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark/light mode">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                    <button class="btn btn-secondary" id="open-settings-btn"><i data-lucide="settings"></i>Settings</button>
+                    <button class="btn btn-primary" id="launch-workspace-btn">Launch Workspace <i data-lucide="arrow-right"></i></button>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Dropdown -->
+            <div class="mobile-menu glass-effect" id="mobile-menu">
+                <a href="#features" class="mobile-nav-link">Features</a>
+                <a href="#how-it-works" class="mobile-nav-link">How It Works</a>
+                <a href="#testimonials" class="mobile-nav-link">Testimonials</a>
+                <button class="btn btn-secondary w-full text-center" id="mobile-settings-btn"><i data-lucide="settings"></i>Settings</button>
+                <button class="btn btn-primary w-full text-center" id="mobile-launch-btn">Launch Workspace</button>
+            </div>
+        </header>
+
+        <!-- Toast Notifications Container -->
+        <div class="toast-container" id="toast-container"></div>
+
+        <!-- MAIN SPA CONTENT VIEWS -->
+        <main class="main-content">
+            
+            <!-- 1. LANDING PAGE VIEW -->
+            <section id="home-view" class="view active-view">
+                <!-- Hero Section -->
+                <section class="hero-section">
+                    <div class="hero-glow hero-glow-1"></div>
+                    <div class="hero-glow hero-glow-2"></div>
+                    
+                    <div class="hero-container">
+                        <div class="hero-badge animate-fade-in"><i data-lucide="sparkle"></i>Next-Generation Career Toolkit</div>
+                        <h1 class="hero-title animate-slide-up">
+                            Land Your Dream Job with <br>
+                            <span class="gradient-text">AI-Powered Resume Optimization</span>
+                        </h1>
+                        <p class="hero-subtitle animate-slide-up-delayed">
+                            ResumeAI Pro automatically analyzes your resume, optimizes keywords for ATS matching, crafts personalized cover letters, generates tailored interview prep questions, and designs stunning resumes in seconds.
+                        </p>
+                        <div class="hero-actions-group animate-slide-up-delayed-more">
+                            <button class="btn btn-primary btn-lg" id="hero-get-started-btn">Optimize My Resume Now <i data-lucide="zap"></i></button>
+                            <button class="btn btn-secondary btn-lg" id="hero-explore-features-btn">Explore Features <i data-lucide="compass"></i></button>
+                        </div>
+                        
+                        <!-- Mini Dashboard Mockup -->
+                        <div class="hero-mockup glass-effect animate-scale-up">
+                            <div class="mockup-header">
+                                <span class="mockup-dot red"></span>
+                                <span class="mockup-dot yellow"></span>
+                                <span class="mockup-dot green"></span>
+                                <span class="mockup-title">ResumeAI Pro Workspace</span>
+                            </div>
+                            <div class="mockup-body">
+                                <div class="mockup-sidebar">
+                                    <div class="mockup-item active"></div>
+                                    <div class="mockup-item"></div>
+                                    <div class="mockup-item"></div>
+                                    <div class="mockup-item"></div>
+                                </div>
+                                <div class="mockup-content">
+                                    <div class="mockup-grid">
+                                        <div class="mockup-card">
+                                            <div class="mockup-card-header">ATS Compatibility Score</div>
+                                            <div class="mockup-score-ring">
+                                                <span class="mockup-score">94%</span>
+                                            </div>
+                                        </div>
+                                        <div class="mockup-card">
+                                            <div class="mockup-card-header">Keyword Recommendations</div>
+                                            <div class="mockup-keywords">
+                                                <span class="m-kw success">FastAPI</span>
+                                                <span class="m-kw success">Docker</span>
+                                                <span class="m-kw danger">Kubernetes</span>
+                                                <span class="m-kw success">AWS</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mockup-chart">
+                                        <div class="mockup-chart-bar" style="height: 60%;"></div>
+                                        <div class="mockup-chart-bar" style="height: 80%;"></div>
+                                        <div class="mockup-chart-bar" style="height: 95%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Features Section -->
+                <section class="features-section" id="features">
+                    <div class="section-header">
+                        <h2 class="section-title">Everything You Need to Succeed</h2>
+                        <p class="section-subtitle">Powerful, interconnected modules to supercharge your job search process.</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card glass-effect" id="f-card-editor">
+                            <div class="feature-icon"><i data-lucide="edit-3"></i></div>
+                            <h3 class="feature-title">Smart AI Resume Editor</h3>
+                            <p class="feature-desc">Improve sentence structures, fix weak bullets, remove typos, and replace passive verbs with action-oriented phrases automatically.</p>
+                            <span class="feature-action">Open Editor <i data-lucide="chevron-right"></i></span>
+                        </div>
+                        <div class="feature-card glass-effect" id="f-card-ats">
+                            <div class="feature-icon"><i data-lucide="activity"></i></div>
+                            <h3 class="feature-title">ATS Resume Analyzer</h3>
+                            <p class="feature-desc">Receive an instant rating out of 100 with comprehensive breakdowns on formatting, keyword densities, missing skills, and detailed bullet critiques.</p>
+                            <span class="feature-action">Analyze Score <i data-lucide="chevron-right"></i></span>
+                        </div>
+                        <div class="feature-card glass-effect" id="f-card-jd">
+                            <div class="feature-icon"><i data-lucide="file-check"></i></div>
+                            <h3 class="feature-title">Job Description Matcher</h3>
+                            <p class="feature-desc">Compare your resume against any target job description. Uncover skill gaps, match score percentages, and tailored optimization recommendations.</p>
+                            <span class="feature-action">Match Job <i data-lucide="chevron-right"></i></span>
+                        </div>
+                        <div class="feature-card glass-effect" id="f-card-cover">
+                            <div class="feature-icon"><i data-lucide="mail-open"></i></div>
+                            <h3 class="feature-title">Cover Letter Generator</h3>
+                            <p class="feature-desc">Create highly personalized cover letters matching your exact experience to specific job requirements in a structured business layout.</p>
+                            <span class="feature-action">Generate Letter <i data-lucide="chevron-right"></i></span>
+                        </div>
+                        <div class="feature-card glass-effect" id="f-card-interview">
+                            <div class="feature-icon"><i data-lucide="user-check"></i></div>
+                            <h3 class="feature-title">Interview Preparation</h3>
+                            <p class="feature-desc">Generate tailored interview preparation sheets including technical, behavioral, HR, and project questions based on your background and the target role.</p>
+                            <span class="feature-action">Start Preparing <i data-lucide="chevron-right"></i></span>
+                        </div>
+                        <div class="feature-card glass-effect" id="f-card-templates">
+                            <div class="feature-icon"><i data-lucide="layout"></i></div>
+                            <h3 class="feature-title">ATS-Friendly Templates</h3>
+                            <p class="feature-desc">Choose from Modern, Professional, Creative, or Minimal templates designed to clear complex ATS scans and look gorgeous to recruiters.</p>
+                            <span class="feature-action">View Templates <i data-lucide="chevron-right"></i></span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- How It Works Section -->
+                <section class="how-it-works-section" id="how-it-works">
+                    <div class="section-header">
+                        <h2 class="section-title">How It Works</h2>
+                        <p class="section-subtitle">Three simple steps to optimize your resume and landing your interview.</p>
+                    </div>
+                    <div class="steps-container">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title">Upload or Paste Resume</h3>
+                            <p class="step-desc">Drag and drop your PDF, DOCX, or plain text file. Our AI instantly parses and extracts your details into structured sections.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title">Analyze & Optimize</h3>
+                            <p class="step-desc">Enter the target Job Description. The system highlights missing keywords and rewrites bullet points to boost your compatibility score.</p>
+                        </div>
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title">Export in Seconds</h3>
+                            <p class="step-desc">Select a designer-crafted resume style. Export instantly as a clean PDF or fully editable DOCX document, ready for submission.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Testimonials Section -->
+                <section class="testimonials-section" id="testimonials">
+                    <div class="section-header">
+                        <h2 class="section-title">Loved by Job Seekers Globally</h2>
+                        <p class="section-subtitle">Read how our users optimized their resumes and landed roles at top tier companies.</p>
+                    </div>
+                    <div class="testimonials-grid">
+                        <div class="testimonial-card glass-effect">
+                            <p class="t-comment">"Using the Job Description Matcher, I raised my ATS score from 62 to 95. Three days later, I landed an interview at a major fintech company. Highly recommend ResumeAI Pro!"</p>
+                            <div class="t-user">
+                                <div class="t-avatar bg-gradient-1">JD</div>
+                                <div class="t-meta">
+                                    <div class="t-name">Jason Davis</div>
+                                    <div class="t-role">Senior Software Engineer</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card glass-effect">
+                            <p class="t-comment">"The interview prep section was incredibly helpful. It generated questions tailored exactly to my experience and the target JD. The behavioral question answers were spot on!"</p>
+                            <div class="t-user">
+                                <div class="t-avatar bg-gradient-2">MS</div>
+                                <div class="t-meta">
+                                    <div class="t-name">Maria Santos</div>
+                                    <div class="t-role">Data Scientist</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="testimonial-card glass-effect">
+                            <p class="t-comment">"Crafting a unique cover letter used to take me hours. Now I generate a highly customized letter matching the job description in 10 seconds. Best job search assistant ever!"</p>
+                            <div class="t-user">
+                                <div class="t-avatar bg-gradient-3">AK</div>
+                                <div class="t-meta">
+                                    <div class="t-name">Alex Kim</div>
+                                    <div class="t-role">Product Manager</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Landing Footer -->
+                <footer class="landing-footer">
+                    <div class="footer-bottom">
+                        <p>&copy; 2026 ResumeAI Pro. All rights reserved. Built for professional job seekers.</p>
+                        <div class="footer-links">
+                            <a href="#" id="footer-feedback-link">Submit Feedback</a>
+                            <a href="#" id="footer-shortcuts-link">Keyboard Shortcuts</a>
+                        </div>
+                    </div>
+                </footer>
+            </section>
+            
+            <!-- 2. WORKSPACE / APP VIEW -->
+            <section id="workspace-view" class="view">
+                <div class="workspace-container">
+                    
+                    <!-- Sidebar Navigation -->
+                    <aside class="workspace-sidebar glass-effect">
+                        
+                        <!-- Quick Profile Summary -->
+                        <div class="sidebar-profile" id="sidebar-profile-card">
+                            <div class="profile-avatar bg-gradient-1" id="p-avatar">RA</div>
+                            <div class="profile-info">
+                                <div class="profile-name" id="p-name">Resume Guest</div>
+                                <div class="profile-status" id="p-status">Ready to Scan</div>
+                            </div>
+                        </div>
+                        
+                        <div class="sidebar-section-title">Resume Workspace</div>
+                        <ul class="sidebar-menu">
+                            <li class="sidebar-item active" data-workspace-tab="upload-editor">
+                                <i data-lucide="edit"></i> <span>Editor & Upload</span>
+                            </li>
+                            <li class="sidebar-item" data-workspace-tab="ats-analyzer" id="sidebar-ats-tab">
+                                <i data-lucide="activity"></i> <span>ATS Analyzer</span>
+                            </li>
+                            <li class="sidebar-item" data-workspace-tab="jd-compare" id="sidebar-jd-tab">
+                                <i data-lucide="file-check"></i> <span>JD Matcher</span>
+                            </li>
+                            <li class="sidebar-item" data-workspace-tab="cover-letter" id="sidebar-cover-tab">
+                                <i data-lucide="mail-open"></i> <span>Cover Letter</span>
+                            </li>
+                            <li class="sidebar-item" data-workspace-tab="interview-prep" id="sidebar-interview-tab">
+                                <i data-lucide="user-check"></i> <span>Interview Prep</span>
+                            </li>
+                            <li class="sidebar-item" data-workspace-tab="section-generator" id="sidebar-sections-tab">
+                                <i data-lucide="sparkles"></i> <span>Section Wizard</span>
+                            </li>
+                            <li class="sidebar-item" data-workspace-tab="preview-export" id="sidebar-preview-tab">
+                                <i data-lucide="layout"></i> <span>Templates & Export</span>
+                            </li>
+                        </ul>
+                        
+                        <!-- Recent Files / History -->
+                        <div class="sidebar-section-title">Recent Uploads</div>
+                        <ul class="sidebar-history-list" id="sidebar-recent-files">
+                            <li class="history-empty">No files uploaded yet</li>
+                        </ul>
+                        
+                        <!-- Back to Home -->
+                        <div class="sidebar-footer">
+                            <button class="btn btn-secondary w-full text-center" id="back-to-home-btn">
+                                <i data-lucide="log-out"></i> Back to Dashboard
+                            </button>
+                        </div>
+                    </aside>
+                    
+                    <!-- Main Workspace Panel -->
+                    <div class="workspace-main">
+                        
+                        <!-- Warning Banner for missing API key (dynamic) -->
+                        <div class="warning-banner hidden" id="openai-key-banner">
+                            <span class="warning-icon"><i data-lucide="alert-triangle"></i></span>
+                            <span class="warning-message">
+                                <strong>Warning:</strong> OpenAI API Key is missing. Live AI optimization, chat, and analysis features are unavailable. Please add <code>OPENAI_API_KEY</code> to your <code>.env</code> file.
+                            </span>
+                        </div>
+
+                        <!-- 2.1 EDITOR & UPLOAD TAB -->
+                        <div class="tab-pane active-pane" id="tab-upload-editor">
+                            <div class="pane-header">
+                                <div>
+                                    <h2 class="pane-title">AI Resume Editor</h2>
+                                    <p class="pane-subtitle">Upload your resume to get started, edit sections directly, or optimize with AI prompts.</p>
+                                </div>
+                                <div class="pane-actions">
+                                    <button class="btn btn-secondary" id="paste-text-btn"><i data-lucide="clipboard"></i> Paste Text</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Upload Box / Drag & Drop -->
+                            <div class="upload-dropzone" id="dropzone">
+                                <input type="file" id="file-input" class="hidden" accept=".pdf,.docx,.doc,.txt">
+                                <div class="dropzone-content">
+                                    <div class="dropzone-icon"><i data-lucide="upload-cloud"></i></div>
+                                    <h3>Drag & Drop your resume here</h3>
+                                    <p class="dropzone-hint">Supports PDF, DOCX, and TXT (Max size 5MB)</p>
+                                    <button class="btn btn-primary" id="select-file-btn">Browse Files</button>
+                                </div>
+                                <div class="dropzone-loader hidden" id="dropzone-loader">
+                                    <div class="spinner"></div>
+                                    <h3>Extracting text and structure...</h3>
+                                    <p>AI is organizing resume sections. Please wait.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Pasted Text Input Block (hidden by default) -->
+                            <div class="paste-block-container hidden" id="paste-block">
+                                <div class="card glass-effect">
+                                    <div class="card-header">Paste Raw Resume Text</div>
+                                    <div class="card-body">
+                                        <textarea id="paste-textarea" rows="12" placeholder="Paste your complete resume text here..."></textarea>
+                                        <div class="card-actions">
+                                            <button class="btn btn-secondary" id="cancel-paste-btn">Cancel</button>
+                                            <button class="btn btn-primary" id="submit-paste-btn">Parse Resume <i data-lucide="sparkles"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Workspace Edit Layout (shown when resume is loaded) -->
+                            <div class="workspace-edit-layout hidden" id="resume-edit-workspace">
+                                
+                                <!-- Editor Sidebar controls -->
+                                <div class="editor-ai-controls glass-effect">
+                                    <h3 class="control-section-title">AI Optimization Panel</h3>
+                                    <p class="control-section-desc">Apply smart improvements to your whole resume.</p>
+                                    
+                                    <div class="ai-prompts-list">
+                                        <button class="btn btn-secondary btn-icon-left w-full ai-quick-action" data-action="improve grammar">
+                                            <i data-lucide="languages"></i> Improve Grammar
+                                        </button>
+                                        <button class="btn btn-secondary btn-icon-left w-full ai-quick-action" data-action="rewrite weak bullet points">
+                                            <i data-lucide="trending-up"></i> Strengthen Bullets
+                                        </button>
+                                        <button class="btn btn-secondary btn-icon-left w-full ai-quick-action" data-action="make resume more professional and authoritative">
+                                            <i data-lucide="award"></i> Professional Tone
+                                        </button>
+                                        <button class="btn btn-secondary btn-icon-left w-full ai-quick-action" data-action="improve readability and flow">
+                                            <i data-lucide="eye"></i> Improve Readability
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="custom-prompt-container">
+                                        <label for="custom-ai-instruction">Custom AI Edit Instruction</label>
+                                        <textarea id="custom-ai-instruction" rows="3" placeholder="Example: Make this experience block sound more senior, emphasize leadership skills..."></textarea>
+                                        <button class="btn btn-primary w-full mt-3" id="apply-custom-ai-btn">
+                                            Apply AI Edit <i data-lucide="sparkles"></i>
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- Keyboard shortcuts reference -->
+                                    <div class="shortcuts-note mt-6">
+                                        <h4>Keyboard Shortcuts</h4>
+                                        <ul>
+                                            <li><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd> : Analyze ATS</li>
+                                            <li><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd> : Open AI Chat</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <!-- Main Form Editor Area -->
+                                <div class="editor-form-area glass-effect">
+                                    <div class="form-header-tabs">
+                                        <button class="form-tab-btn active" data-form-tab="tab-personal">Personal</button>
+                                        <button class="form-tab-btn" data-form-tab="tab-summary">Summary</button>
+                                        <button class="form-tab-btn" data-form-tab="tab-skills">Skills</button>
+                                        <button class="form-tab-btn" data-form-tab="tab-experience">Experience</button>
+                                        <button class="form-tab-btn" data-form-tab="tab-projects">Projects</button>
+                                        <button class="form-tab-btn" data-form-tab="tab-education">Education</button>
+                                        <button class="form-tab-btn" data-form-tab="tab-extras">Extras</button>
+                                    </div>
+                                    
+                                    <!-- Skeleton Loader (shown when loading AI edits) -->
+                                    <div class="editor-skeleton hidden" id="editor-skeleton">
+                                        <div class="skeleton-line title"></div>
+                                        <div class="skeleton-line subtitle"></div>
+                                        <div class="skeleton-line body"></div>
+                                        <div class="skeleton-line body"></div>
+                                        <div class="skeleton-line body"></div>
+                                    </div>
+                                    
+                                    <div class="form-tabs-content" id="editor-form-content">
+                                        
+                                        <!-- Personal Details -->
+                                        <div class="form-pane active" id="form-tab-personal">
+                                            <div class="grid grid-2">
+                                                <div class="form-group">
+                                                    <label for="form-name">Full Name</label>
+                                                    <input type="text" id="form-name" placeholder="John Doe">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="form-email">Email Address</label>
+                                                    <input type="email" id="form-email" placeholder="john.doe@example.com">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="form-phone">Phone Number</label>
+                                                    <input type="text" id="form-phone" placeholder="+1 (234) 567-8901">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="form-location">Location</label>
+                                                    <input type="text" id="form-location" placeholder="New York, NY">
+                                                </div>
+                                            </div>
+                                            <div class="form-group mt-3">
+                                                <label for="form-website">Website (LinkedIn/GitHub)</label>
+                                                <input type="text" id="form-website" placeholder="linkedin.com/in/johndoe">
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Professional Summary -->
+                                        <div class="form-pane" id="form-tab-summary">
+                                            <div class="form-group">
+                                                <label for="form-summary">Professional Summary</label>
+                                                <textarea id="form-summary" rows="8" placeholder="Summarize your professional experience..."></textarea>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Skills -->
+                                        <div class="form-pane" id="form-tab-skills">
+                                            <div class="form-group">
+                                                <label for="form-skills-technical">Technical Skills (Comma separated)</label>
+                                                <textarea id="form-skills-technical" rows="4" placeholder="Python, FastAPI, Docker, AWS, React, SQL..."></textarea>
+                                            </div>
+                                            <div class="form-group">
+                                                <label for="form-skills-soft">Soft Skills (Comma separated)</label>
+                                                <textarea id="form-skills-soft" rows="4" placeholder="Leadership, Communication, Problem Solving..."></textarea>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Experience -->
+                                        <div class="form-pane" id="form-tab-experience">
+                                            <div id="experience-list-container">
+                                                <!-- Dynamic experiences will load here -->
+                                            </div>
+                                            <button class="btn btn-secondary mt-3" id="add-experience-btn"><i data-lucide="plus"></i> Add Experience</button>
+                                        </div>
+                                        
+                                        <!-- Projects -->
+                                        <div class="form-pane" id="form-tab-projects">
+                                            <div id="projects-list-container">
+                                                <!-- Dynamic projects will load here -->
+                                            </div>
+                                            <button class="btn btn-secondary mt-3" id="add-project-btn"><i data-lucide="plus"></i> Add Project</button>
+                                        </div>
+                                        
+                                        <!-- Education -->
+                                        <div class="form-pane" id="form-tab-education">
+                                            <div id="education-list-container">
+                                                <!-- Dynamic education will load here -->
+                                            </div>
+                                            <button class="btn btn-secondary mt-3" id="add-education-btn"><i data-lucide="plus"></i> Add Education</button>
+                                        </div>
+                                        
+                                        <!-- Extras (Certs/Achievements) -->
+                                        <div class="form-pane" id="form-tab-extras">
+                                            <div class="form-group">
+                                                <label for="form-certifications">Certifications (One per line)</label>
+                                                <textarea id="form-certifications" rows="4" placeholder="AWS Certified Solutions Architect&#10;Certified Scrum Master"></textarea>
+                                            </div>
+                                            <div class="form-group mt-3">
+                                                <label for="form-achievements">Achievements (One per line)</label>
+                                                <textarea id="form-achievements" rows="4" placeholder="Winner of Tech Hackathon 2025&#10;Exceeded sales targets by 150% in Q3"></textarea>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
+                                    
+                                    <div class="editor-save-panel">
+                                        <button class="btn btn-secondary" id="save-local-btn"><i data-lucide="save"></i> Save Changes</button>
+                                        <button class="btn btn-primary" id="analyze-direct-btn"><i data-lucide="zap"></i> Run ATS Scan</button>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                        <!-- 2.2 ATS ANALYZER TAB -->
+                        <div class="tab-pane" id="tab-ats-analyzer">
+                            <div class="pane-header">
+                                <div>
+                                    <h2 class="pane-title">ATS Resume Analyzer</h2>
+                                    <p class="pane-subtitle">In-depth assessment of your resume compatibility with Applicant Tracking Systems.</p>
+                                </div>
+                                <div class="pane-actions">
+                                    <button class="btn btn-primary" id="refresh-ats-btn"><i data-lucide="refresh-cw"></i> Recalculate Score</button>
+                                </div>
+                            </div>
+                            
+                            <!-- Analysis Loading -->
+                            <div class="panel-loader hidden" id="ats-loader">
+                                <div class="spinner"></div>
+                                <h3>Analyzing Resume ATS Compatibility...</h3>
+                                <p>Checking keywords, formatting, structure, and readability metrics.</p>
+                            </div>
+                            
+                            <!-- Analysis Results (hidden by default) -->
+                            <div class="panel-results-grid hidden" id="ats-results-dashboard">
+                                
+                                <!-- Big Score Card -->
+                                <div class="card glass-effect score-card">
+                                    <div class="card-header text-center">Overall ATS Score</div>
+                                    <div class="card-body flex-center-col">
+                                        <div class="circular-progress-container">
+                                            <svg viewBox="0 0 100 100" class="circular-progress">
+                                                <circle cx="50" cy="50" r="45" class="progress-bg"></circle>
+                                                <circle cx="50" cy="50" r="45" class="progress-bar" id="ats-score-circle" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                                            </svg>
+                                            <div class="score-display">
+                                                <span class="score-num" id="ats-score-value">0</span>
+                                                <span class="score-max">/100</span>
+                                            </div>
+                                        </div>
+                                        <div class="score-label mt-4" id="ats-score-label">Calculating...</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Strengths and Weaknesses -->
+                                <div class="card glass-effect">
+                                    <div class="card-header">Resume Strengths</div>
+                                    <div class="card-body">
+                                        <p class="summary-box" id="ats-strengths-summary">Resume looks clean.</p>
+                                        <h4 class="mt-4 mb-2 text-danger">Weak Sections / Warning Areas</h4>
+                                        <ul class="bullet-list-warnings" id="ats-weak-sections-list">
+                                            <!-- Dynamic weak sections -->
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <!-- Keyword Analysis -->
+                                <div class="card glass-effect grid-full-width">
+                                    <div class="card-header">Keyword Analysis</div>
+                                    <div class="card-body">
+                                        <div class="grid grid-2">
+                                            <div>
+                                                <h4 class="text-success mb-3"><i data-lucide="check-circle" class="inline-icon"></i> Identified Keywords</h4>
+                                                <div class="keywords-list" id="ats-found-keywords">
+                                                    <!-- Dynamic tags -->
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h4 class="text-danger mb-3"><i data-lucide="x-circle" class="inline-icon"></i> Recommended Missing Keywords</h4>
+                                                <div class="keywords-list" id="ats-missing-keywords">
+                                                    <!-- Dynamic tags -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Skills Gaps -->
+                                <div class="card glass-effect grid-full-width">
+                                    <div class="card-header">Skills Assessment</div>
+                                    <div class="card-body">
+                                        <div class="grid grid-2">
+                                            <div>
+                                                <h4 class="mb-3 text-secondary">Identified Strengths</h4>
+                                                <ul class="checked-list" id="ats-skills-strengths">
+                                                    <!-- Dynamic bullets -->
+                                                </ul>
+                                            </div>
+                                            <div>
+                                                <h4 class="mb-3 text-warning">Identified Gaps</h4>
+                                                <ul class="warning-list" id="ats-skills-gaps">
+                                                    <!-- Dynamic bullets -->
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Suggestions for Improvement -->
+                                <div class="card glass-effect grid-full-width">
+                                    <div class="card-header">Recommendations for Optimization</div>
+                                    <div class="card-body">
+                                        <ul class="bullet-list-suggestions" id="ats-suggestions-list">
+                                            <!-- Dynamic list -->
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                        <!-- 2.3 JOB DESCRIPTION COMPARE TAB -->
+                        <div class="tab-pane" id="tab-jd-compare">
+                            <div class="pane-header">
+                                <div>
+                                    <h2 class="pane-title">Job Description Matcher</h2>
+                                    <p class="pane-subtitle">Tailor your resume directly to a target job post to maximize your interview conversion rates.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="jd-layout">
+                                <!-- Pasting Area -->
+                                <div class="jd-input-block card glass-effect">
+                                    <div class="card-header">Target Job Post details</div>
+                                    <div class="card-body">
+                                        <textarea id="jd-textarea" rows="12" placeholder="Paste the complete target Job Description here..."></textarea>
+                                        <div class="card-actions justify-end mt-4">
+                                            <button class="btn btn-primary" id="run-jd-match-btn">Analyze Job Match <i data-lucide="sparkles"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Loading Panel -->
+                                <div class="panel-loader hidden" id="jd-loader">
+                                    <div class="spinner"></div>
+                                    <h3>Comparing Resume vs Job Description...</h3>
+                                    <p>Mapping required skills, computing matching percentage, and generating keyword optimizations.</p>
+                                </div>
+                                
+                                <!-- Results -->
+                                <div class="jd-results-block hidden" id="jd-results">
+                                    <div class="grid grid-2 mb-6">
+                                        <!-- Score -->
+                                        <div class="card glass-effect flex-center-col py-6">
+                                            <h4 class="card-header text-center">Job Match Compatibility</h4>
+                                            <div class="circular-progress-container mt-4">
+                                                <svg viewBox="0 0 100 100" class="circular-progress">
+                                                    <circle cx="50" cy="50" r="45" class="progress-bg"></circle>
+                                                    <circle cx="50" cy="50" r="45" class="progress-bar" id="jd-score-circle" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                                                </svg>
+                                                <div class="score-display">
+                                                    <span class="score-num" id="jd-score-value">0</span>
+                                                    <span class="score-max">%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- Missing Skills -->
+                                        <div class="card glass-effect">
+                                            <h4 class="card-header">Critical Missing Skills</h4>
+                                            <div class="card-body">
+                                                <div class="keywords-list mt-2" id="jd-missing-skills">
+                                                    <!-- Dynamic tags -->
+                                                </div>
+                                                <p class="hint-text mt-4">Adding these skills to your resume will significantly boost your ATS keyword matches.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Tailoring advice -->
+                                    <div class="card glass-effect mb-6">
+                                        <h4 class="card-header">How to Tailor Your Resume</h4>
+                                        <div class="card-body">
+                                            <ul class="bullet-list-suggestions" id="jd-suggestions-list">
+                                                <!-- Dynamic list -->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Optimized Experience Bullets -->
+                                    <div class="card glass-effect mb-6">
+                                        <h4 class="card-header">AI-Optimized Experience Bullets</h4>
+                                        <div class="card-body">
+                                            <p class="summary-box mb-4">Replace or supplement your current resume bullet points with these tailored, keyword-rich statements:</p>
+                                            <ul class="bullet-list-suggestions text-secondary" id="jd-bullets-list">
+                                                <!-- Dynamic list -->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2.4 COVER LETTER TAB -->
+                        <div class="tab-pane" id="tab-cover-letter">
+                            <div class="pane-header">
+                                <div>
+                                    <h2 class="pane-title">Cover Letter Generator</h2>
+                                    <p class="pane-subtitle">Generate a professional, persuasive cover letter customized to a job description.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="cl-layout grid grid-1-3">
+                                <!-- Configuration Panel -->
+                                <div class="card glass-effect">
+                                    <div class="card-header">Cover Letter Settings</div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label for="cl-company">Company Name</label>
+                                            <input type="text" id="cl-company" placeholder="e.g. Google, Stripe">
+                                        </div>
+                                        <div class="form-group mt-3">
+                                            <label for="cl-position">Position Name</label>
+                                            <input type="text" id="cl-position" placeholder="e.g. Full Stack Engineer">
+                                        </div>
+                                        <div class="form-group mt-3">
+                                            <label for="cl-jd">Target Job Description</label>
+                                            <textarea id="cl-jd" rows="8" placeholder="Paste the job description here (falls back to Job Matcher if empty)..."></textarea>
+                                        </div>
+                                        <button class="btn btn-primary w-full mt-4" id="generate-cl-btn">
+                                            Generate Letter <i data-lucide="sparkles"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Outputs Panel -->
+                                <div class="card glass-effect flex-1">
+                                    <div class="card-header flex-between">
+                                        <span>Generated Cover Letter</span>
+                                        <div class="card-header-actions" id="cl-actions-row">
+                                            <button class="btn btn-secondary btn-sm" id="copy-cl-btn"><i data-lucide="copy"></i> Copy</button>
+                                            <button class="btn btn-secondary btn-sm" id="download-cl-btn"><i data-lucide="download"></i> Download TXT</button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body p-relative">
+                                        <!-- Loader -->
+                                        <div class="panel-loader hidden" id="cl-loader">
+                                            <div class="spinner"></div>
+                                            <h3>Drafting Custom Cover Letter...</h3>
+                                            <p>Blending your resume achievements with company goals and job requirements.</p>
+                                        </div>
+                                        <!-- Letter Text Area -->
+                                        <textarea id="cover-letter-output" class="letter-textarea" placeholder="Your generated cover letter will appear here..." readonly></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2.5 INTERVIEW PREPARATION TAB -->
+                        <div class="tab-pane" id="tab-interview-prep">
+                            <div class="pane-header">
+                                <div>
+                                    <h2 class="pane-title">Interview Preparation Assistant</h2>
+                                    <p class="pane-subtitle">Custom Q&A preparation guide tailored to your resume and target role description.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="interview-layout">
+                                <!-- Configuration/Trigger Card -->
+                                <div class="card glass-effect mb-6" id="interview-trigger-card">
+                                    <div class="card-body flex-between align-center">
+                                        <p class="text-secondary max-w-lg">Compare your loaded resume with the target job description to generate behavioral, technical, and general HR interview questions along with high-scoring answers.</p>
+                                        <button class="btn btn-primary" id="generate-prep-btn">Generate Interview Prep Sheet <i data-lucide="sparkles"></i></button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Loading Panel -->
+                                <div class="panel-loader hidden" id="interview-loader">
+                                    <div class="spinner"></div>
+                                    <h3>Generating Prep Sheet...</h3>
+                                    <p>Crafting HR, Technical, Behavioral, and Project questions based on your background and target JD.</p>
+                                </div>
+                                
+                                <!-- Prep Questions Content Accordions -->
+                                <div class="interview-questions-container hidden" id="interview-results">
+                                    
+                                    <div class="interview-tabs">
+                                        <button class="int-tab active" data-int-tab="int-hr">HR Questions</button>
+                                        <button class="int-tab" data-int-tab="int-tech">Technical</button>
+                                        <button class="int-tab" data-int-tab="int-beh">Behavioral (STAR)</button>
+                                        <button class="int-tab" data-int-tab="int-proj">Resume Projects</button>
+                                        <button class="int-tab" data-int-tab="int-sw">Strengths/Gaps</button>
+                                    </div>
+                                    
+                                    <div class="interview-tab-panes card glass-effect mt-4">
+                                        <div class="card-body">
+                                            <!-- Dynamic Q&A List -->
+                                            <div class="accordion-list" id="interview-active-qa-list">
+                                                <!-- Dynamic accordion blocks -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2.6 RESUME SECTIONS WIZARD -->
+                        <div class="tab-pane" id="tab-section-generator">
+                            <div class="pane-header">
+                                <div>
+                                    <h2 class="pane-title">Resume Section Wizard</h2>
+                                    <p class="pane-subtitle">Draft and optimize specific resume sections individually using structured AI prompts.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="section-wizard-layout grid grid-1-3">
+                                <!-- Form Selector -->
+                                <div class="card glass-effect">
+                                    <div class="card-header">Select Section Type</div>
+                                    <div class="card-body">
+                                        <div class="form-group">
+                                            <label for="sec-name">Target Section</label>
+                                            <select id="sec-name" class="select-input">
+                                                <option value="Professional Summary">Professional Summary</option>
+                                                <option value="Objective">Objective</option>
+                                                <option value="Technical Skills">Technical Skills</option>
+                                                <option value="Soft Skills">Soft Skills</option>
+                                                <option value="Work Experience">Work Experience Block</option>
+                                                <option value="Projects">Projects Block</option>
+                                                <option value="Certifications">Certifications</option>
+                                                <option value="Achievements">Achievements</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group mt-3">
+                                            <label for="sec-context">Raw Details / Key Achievements</label>
+                                            <textarea id="sec-context" rows="8" placeholder="Type raw notes, keywords, technologies, or sentences you want the AI to structure..."></textarea>
+                                        </div>
+                                        <button class="btn btn-primary w-full mt-4" id="generate-section-btn">
+                                            Generate Section <i data-lucide="sparkles"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Output View -->
+                                <div class="card glass-effect flex-1">
+                                    <div class="card-header flex-between">
+                                        <span>Generated Output Preview</span>
+                                        <button class="btn btn-secondary btn-sm" id="copy-section-btn"><i data-lucide="copy"></i> Copy Section</button>
+                                    </div>
+                                    <div class="card-body p-relative">
+                                        <div class="panel-loader hidden" id="sec-loader">
+                                            <div class="spinner"></div>
+                                            <h3>Compiling Professional Text...</h3>
+                                            <p>Optimizing readability, adding action verbs, and structuring for ATS scanners.</p>
+                                        </div>
+                                        <textarea id="section-output" class="letter-textarea" placeholder="Your professionally written resume section will appear here..." readonly></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 2.7 PREVIEW & EXPORT TAB -->
+                        <div class="tab-pane" id="tab-preview-export">
+                            <div class="pane-header">
+                                <div>
+                                    <h2 class="pane-title">Templates & Live Preview</h2>
+                                    <p class="pane-subtitle">Preview your optimized resume in various ATS-friendly layouts and export to PDF/DOCX.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="preview-layout">
+                                <!-- Template Selection Bar -->
+                                <div class="template-selector-bar card glass-effect mb-4 p-4 flex-between align-center flex-wrap">
+                                    <div class="flex-align-center gap-3">
+                                        <span class="text-secondary">Choose Layout:</span>
+                                        <div class="template-chips">
+                                            <button class="chip active" data-template="modern">Modern</button>
+                                            <button class="chip" data-template="professional">Professional</button>
+                                            <button class="chip" data-template="creative">Creative</button>
+                                            <button class="chip" data-template="minimal">Minimal</button>
+                                        </div>
+                                    </div>
+                                    <div class="export-actions gap-2 flex">
+                                        <button class="btn btn-secondary btn-icon-left" id="export-docx-btn"><i data-lucide="file-text"></i> Export Word (DOCX)</button>
+                                        <button class="btn btn-primary btn-icon-left" id="export-pdf-btn"><i data-lucide="download"></i> Export PDF</button>
+                                    </div>
+                                </div>
+                                
+                                <!-- Sheet Live Preview Area -->
+                                <div class="live-preview-container card glass-effect">
+                                    <div class="preview-zoom-bar">
+                                        <span class="preview-status-indicator"><i data-lucide="check-circle" class="text-success"></i> Live Compilation Active</span>
+                                        <button class="btn btn-secondary btn-sm" id="print-browser-btn"><i data-lucide="printer"></i> System Print PDF</button>
+                                    </div>
+                                    <div class="resume-sheet-frame">
+                                        <!-- Compiled HTML will render here -->
+                                        <div class="resume-compiled-output" id="compiled-resume-preview"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- FLOATING AI CHAT ASSISTANT WIDGET -->
+        <div class="floating-chat-container" id="floating-chat">
+            <!-- Closed Button -->
+            <button class="chat-launcher-btn" id="chat-launcher" aria-label="Open AI Assistant">
+                <i data-lucide="message-square" class="chat-icon-open"></i>
+                <i data-lucide="x" class="chat-icon-close hidden"></i>
+                <span class="chat-badge animate-pulse">1</span>
+            </button>
+            
+            <!-- Chat Window Panel -->
+            <div class="chat-window-panel glass-effect hidden" id="chat-window">
+                <div class="chat-window-header">
+                    <div class="chat-agent-info">
+                        <div class="chat-agent-avatar"><i data-lucide="bot"></i></div>
+                        <div>
+                            <div class="chat-agent-name">ResumeAI Coach</div>
+                            <div class="chat-agent-status">Online • AI Assistant</div>
+                        </div>
+                    </div>
+                    <button class="chat-close-btn" id="chat-header-close" aria-label="Close Chat">
+                        <i data-lucide="minus"></i>
+                    </button>
+                </div>
+                
+                <!-- Chat Message Logs -->
+                <div class="chat-messages-log" id="chat-message-log">
+                    <div class="chat-message system">
+                        <div class="chat-bubble">
+                            Hi there! I am your <strong>ResumeAI Career Coach</strong>. 👋 <br><br>
+                            How can I help you today? You can ask me to:
+                            <ul>
+                                <li>Explain ATS compatibility guidelines.</li>
+                                <li>Review your resume and suggest key words.</li>
+                                <li>Write bullet points for a Software Tester or Developer role.</li>
+                                <li>Give career and job search advice!</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Chat Input Controls -->
+                <div class="chat-input-controls">
+                    <textarea id="chat-input-field" rows="1" placeholder="Type a message or request... (Press Enter)"></textarea>
+                    <button class="chat-send-btn" id="chat-send-btn" aria-label="Send message">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS DIALOG MODAL -->
+        <dialog class="modal-dialog glass-effect" id="settings-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Application Settings</h3>
+                    <button class="close-modal-btn" id="close-settings-modal" aria-label="Close settings"><i data-lucide="x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-tab-group">
+                        <!-- API Key Entry -->
+                        <div class="form-group">
+                            <label for="settings-api-key">Custom OpenAI API Key (Client Override)</label>
+                            <input type="password" id="settings-api-key" placeholder="sk-proj-...">
+                            <p class="field-hint-text">Leave blank to use the backend's configured environment key. Entered key is saved in local browser storage only.</p>
+                        </div>
+                        
+                        <!-- Profile/Mock User Name -->
+                        <div class="form-group mt-4">
+                            <label for="settings-username">Candidate Profile Name</label>
+                            <input type="text" id="settings-username" value="Resume Guest" placeholder="Your Full Name">
+                        </div>
+
+                        <!-- Keyboard Shortcuts Reference -->
+                        <div class="shortcuts-guide mt-6">
+                            <h4>Keyboard Shortcuts Reference</h4>
+                            <div class="shortcut-row">
+                                <span class="action-desc">Launch Workspace</span>
+                                <span class="shortcut-keys"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>W</kbd></span>
+                            </div>
+                            <div class="shortcut-row mt-2">
+                                <span class="action-desc">Trigger ATS Scan</span>
+                                <span class="shortcut-keys"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd></span>
+                            </div>
+                            <div class="shortcut-row mt-2">
+                                <span class="action-desc">Toggle AI Chatbot</span>
+                                <span class="shortcut-keys"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>C</kbd></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer mt-6">
+                    <button class="btn btn-secondary" id="reset-settings-btn">Reset Defaults</button>
+                    <button class="btn btn-primary" id="save-settings-btn">Save Configurations</button>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- FEEDBACK DIALOG MODAL -->
+        <dialog class="modal-dialog glass-effect" id="feedback-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Submit Platform Feedback</h3>
+                    <button class="close-modal-btn" id="close-feedback-modal" aria-label="Close feedback"><i data-lucide="x"></i></button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="fb-name">Your Name</label>
+                        <input type="text" id="fb-name" placeholder="e.g. John Doe">
+                    </div>
+                    <div class="form-group mt-3">
+                        <label for="fb-email">Email Address</label>
+                        <input type="email" id="fb-email" placeholder="john.doe@example.com">
+                    </div>
+                    <div class="form-group mt-3">
+                        <label>Overall Experience Rating</label>
+                        <div class="rating-stars-container">
+                            <span class="star-rating" data-value="1"><i data-lucide="star"></i></span>
+                            <span class="star-rating" data-value="2"><i data-lucide="star"></i></span>
+                            <span class="star-rating" data-value="3"><i data-lucide="star"></i></span>
+                            <span class="star-rating" data-value="4"><i data-lucide="star"></i></span>
+                            <span class="star-rating" data-value="5"><i data-lucide="star"></i></span>
+                        </div>
+                        <input type="hidden" id="fb-rating-value" value="5">
+                    </div>
+                    <div class="form-group mt-3">
+                        <label for="fb-comments">Comments / Suggestions</label>
+                        <textarea id="fb-comments" rows="4" placeholder="What did you like? What can we improve?"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer mt-6">
+                    <button class="btn btn-secondary" id="cancel-feedback-btn">Cancel</button>
+                    <button class="btn btn-primary" id="submit-feedback-btn">Submit Feedback <i data-lucide="send"></i></button>
+                </div>
+            </div>
+        </dialog>
+
+    </div>
+
+    <!-- API Service scripts -->
+    <script src="/js/api.js"></script>
+    <!-- Template compiler scripts -->
+    <script src="/js/templates.js"></script>
+    <!-- Core Application scripts -->
+    <script src="/js/app.js"></script>
+</body>
+</html>

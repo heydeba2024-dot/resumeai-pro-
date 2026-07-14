@@ -1,0 +1,35 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment files and keys
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+*.venv
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE and Project Tooling
+.idea/
+.vscode/
+.git/
+.gitignore
+.gemini/
+brain/
+*scratch/
+
+# Local logs and uploads
+*.log
+uploads/
